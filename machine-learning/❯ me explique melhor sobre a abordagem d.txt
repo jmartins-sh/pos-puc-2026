@@ -1,0 +1,52 @@
+❯ me explique melhor sobre a abordagem de lags
+
+● Pensa assim: se eu te perguntar "quanto esse produto vai vender amanhã?", a primeira coisa que você faria é olhar quanto vendeu nos últimos dias. Lag features são exatamente isso — dar ao modelo a mesma
+intuição.
+
+---
+
+Lag pontual — "quanto vendeu em um dia específico no passado"
+
+- sales_lag_7d → vendas de exatamente 7 dias atrás. Captura o padrão semanal. Se segunda vende pouco, a próxima segunda provavelmente também vende pouco.
+- sales_lag_14d → 14 dias atrás. Reforça o padrão semanal com mais uma referência.
+- sales_lag_30d → 30 dias atrás. Captura o padrão mensal.
+
+Rolling mean (média móvel) — "qual foi a tendência recente"
+
+- sales_rolling_mean_7d → média dos últimos 7 dias. Responde: "essa semana está vendendo bem ou mal?"
+- sales_rolling_mean_30d → média dos últimos 30 dias. Responde: "esse mês está em alta ou em baixa?"
+
+---
+
+Por que funciona tão bem?
+
+Sem lags, o modelo sabe que "item_1, segunda, janeiro" vende em média X. Mas ele não sabe se esta semana o item está em alta ou em queda.
+
+Com lags, ele percebe padrões como:
+
+- "Vendeu 80 ontem, 75 anteontem → tendência de queda → prevejo 70"
+- "Média dos últimos 7 dias é 50, mas média dos 30 dias é 35 → produto em alta → prevejo acima da média"
+
+É por isso que a Regressão Linear saltou de R² 0.21 para 0.91. Antes ela tentava prever vendas sem contexto nenhum. Agora ela tem a resposta praticamente mastigada: "vendeu X ontem, provavelmente vende algo
+parecido hoje".
+
+---
+
+O trade-off
+
+O preço é que agora o sistema precisa de histórico. Produto novo sem 30 dias de dados não consegue usar lags — o modelo cai de volta pro nível V2 nesses casos. Por isso a arquitetura mudou de stateless pra
+stateful (com PostgreSQL).
+
+❯ mas por que o nome é lags?
+
+● Porque "lag" em inglês significa atraso/defasagem. Você está pegando o valor de vendas atrasado no tempo — não o de hoje, mas o de 7, 14 ou 30 dias atrás.
+
+É um termo que vem de estatística e séries temporais. Quando você pega uma série de dados e "desloca" ela no tempo, cada deslocamento é chamado de um lag:
+
+- Lag 1 = valor de ontem
+- Lag 7 = valor de 7 dias atrás
+- Lag 30 = valor de 30 dias atrás
+
+O shift(7) que usamos no pandas faz literalmente isso — pega a coluna de vendas e desloca 7 posições pra baixo, de modo que na linha de hoje apareça o valor de 7 dias atrás.
+
+É o mesmo conceito de quando alguém fala "minha internet está com lag" — significa que a informação está chegando com atraso. Aqui a gente usa esse atraso de propósito, como feature pro modelo.

@@ -1,0 +1,57 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Pipeline IA">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="2" value="Dataset Kaggle" style="rounded=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="50" y="50" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="3" value="Ingestão de Dados" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="130" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="4" value="Pré-processamento" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="210" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="5" value="Feature Engineering" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="290" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="6" value="Treinamento (Random Forest)" style="rounded=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="50" y="370" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="7" value="Avaliação (MAE/MAPE)" style="rounded=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="50" y="450" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="8" value="Modelo Treinado" style="rounded=1;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="50" y="530" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="9" value="API REST (.NET)" style="rounded=1;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="300" y="300" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="10" value="Consumidores" style="rounded=1;fillColor=#e1d5e7;" vertex="1" parent="1">
+          <mxGeometry x="550" y="300" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" edge="1" parent="1" source="2" target="3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="3" target="4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="4" target="5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="5" target="6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="6" target="7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="7" target="8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="8" target="9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="9" target="10"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
